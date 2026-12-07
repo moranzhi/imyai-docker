@@ -67,12 +67,19 @@ def find_cjk_font():
     res = run_cmd(["fc-list", ":lang=zh", "file", "family"])
     if res.returncode != 0:
         return None
+    candidates = []
     for line in res.stdout.splitlines():
         if ":" in line:
             font_path = line.split(":", 1)[0].strip()
             if font_path and os.path.exists(font_path):
-                return font_path
-    return None
+                candidates.append(font_path)
+    # ReportLab TTFont only supports TrueType outlines (.ttf or TrueType .ttc like wqy-zenhei),
+    # not OpenType/CFF PostScript outlines under /usr/share/fonts/opentype/.
+    for font_path in candidates:
+        lower = font_path.lower()
+        if lower.endswith(".ttf") or "/truetype/" in lower:
+            return font_path
+    return candidates[0] if candidates else None
 
 
 def main():
