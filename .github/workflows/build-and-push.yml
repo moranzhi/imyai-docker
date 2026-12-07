@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       REGISTRY: ghcr.io
-      IMAGE_NAME: imyai-sandbox
+      IMAGE_NAME: ${{ github.event.repository.name }}
       IMAGE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || 'v1.0.0' }}
       USE_OVERSEAS: ${{ github.event_name == 'workflow_dispatch' && inputs.overseas || true }}
 
