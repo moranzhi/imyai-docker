@@ -1,0 +1,32 @@
+# Data & Visualization
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+pillow
+
+# Spreadsheets
+openpyxl
+xlsxwriter
+
+# Word & PowerPoint
+python-docx
+python-pptx
+
+# PDF Generation & Inspection
+reportlab
+fpdf2
+weasyprint
+pypdf
+pdfplumber
+
+# Parsing, Templating & Encoding Utilities
+chardet
+lxml
+defusedxml
+jinja2
+markdown
+beautifulsoup4
+pyyaml
+tabulate

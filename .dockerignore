@@ -1,0 +1,10 @@
+.git
+.github
+.gitattributes
+README.md
+scripts/build-and-push.sh
+scripts/build-and-push.ps1
+*.log
+.DS_Store
+__pycache__/
+*.pyc
