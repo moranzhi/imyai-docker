@@ -15,6 +15,11 @@ REQUIRED_BINARIES = [
     "pdftoppm",
     "pdfinfo",
     "pandoc",
+    "ffmpeg",
+    "chromium",
+    "playwright",
+    "tesseract",
+    "dot",
     "node",
     "npm",
     "fc-list",
@@ -49,6 +54,7 @@ REQUIRED_PYTHON_MODULES = [
     "bs4",
     "yaml",
     "tabulate",
+    "playwright",
 ]
 
 
@@ -293,7 +299,25 @@ body { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
             if node_res.returncode != 0 or '"ok":true' not in node_res.stdout:
                 raise RuntimeError(f"node check failed: {node_res.stderr or node_res.stdout}")
 
-        return "xlsx/docx/libreoffice/pdftoppm/pptx/weasyprint/reportlab/matplotlib/node ok"
+            # 8. Playwright Chromium headless screenshot check
+            from playwright.sync_api import sync_playwright
+
+            pw_png = tmp_dir / "playwright.png"
+            with sync_playwright() as p:
+                browser = p.chromium.launch(
+                    headless=True,
+                    args=["--no-sandbox", "--disable-dev-shm-usage"],
+                )
+                page = browser.new_page(viewport={"width": 640, "height": 360})
+                page.set_content(
+                    '<!doctype html><html><body style="font-family:Microsoft YaHei,Noto Sans CJK SC,sans-serif;background:#111;color:#fff;padding:24px"><h1>Chromium 离线渲染正常</h1></body></html>'
+                )
+                page.screenshot(path=str(pw_png))
+                browser.close()
+            if not pw_png.is_file() or pw_png.stat().st_size < 1000:
+                raise RuntimeError("playwright chromium screenshot missing or too small")
+
+        return "xlsx/docx/libreoffice/pdftoppm/pptx/weasyprint/reportlab/matplotlib/node/playwright ok"
 
     check("envd binary", check_envd)
     check("user and workspace", check_user_and_workspace)
